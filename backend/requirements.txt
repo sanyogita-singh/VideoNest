@@ -1,0 +1,7 @@
+Django==5.2.20
+djangorestframework==3.16.1
+pymongo==4.20.3
+dnspython==2.9.2
+python-dotenv==1.2.2
+whitenoise==6.12.0
+gunicorn==23.0.0
