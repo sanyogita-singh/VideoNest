@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../services/api";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -27,7 +27,7 @@ export function EditVideo(){
                 category_id:videos[0].category_id
             },
             onSubmit : (video) => {
-                axios.put(`http://127.0.0.1:5050/edit-video/${params.id}`, video)
+                api.put(`/edit-video/${params.id}`, video)
                 .then(()=>{
                     console.log('modified');
                 })
@@ -38,7 +38,7 @@ export function EditVideo(){
         })
 
         function LoadCategories(){
-            axios.get(`http://127.0.0.1:5050/get-categories`)
+            api.get("/get-categories")
             .then(response=> {
                  response.data.unshift({category_id:-1, category_name:'Select Category'});
                  setCategories(response.data);
@@ -47,7 +47,7 @@ export function EditVideo(){
 
 
         function LoadVideos(){
-            axios.get(`http://127.0.0.1:5050/get-video/${params.id}`)
+            api.get(`/get-video/${params.id}`)
             .then(response =>{ 
                 setVideos(response.data);
             })

@@ -1,5 +1,4 @@
-
-import axios from "axios";
+import api from "../services/api";
 import { useFormik } from "formik";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -18,8 +17,8 @@ export function UserRegister(){
             email: '',
             mobile:''
          },
-         onSubmit : (user) => {
-             axios.post(`http://127.0.0.1:5050/register-user`, user)
+        onSubmit : (user) => {
+             api.post("/register-user", user)
              .then(()=>{
                console.log(`Registered`);
              })
@@ -29,7 +28,7 @@ export function UserRegister(){
     })
 
     function VerifyUser(e:any){
-        axios.get(`http://127.0.0.1:5050/get-users`)
+        api.get("/get-users")
         .then(response=> {
              for(var user of response.data){
                   if(user.user_id===e.target.value){

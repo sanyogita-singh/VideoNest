@@ -2,21 +2,24 @@ import { useEffect, useState } from "react";
 import { useCookies } from "react-cookie"
 import { useNavigate } from "react-router-dom";
 import type { VideoContract } from "../contracts/VideoContract";
-import axios from "axios";
+import api from "../services/api";
 
 
 export function UserDashBoard(){
 
-    const [cookies, setCookie, removeCookie] = useCookies(['userid']);
+    const [cookies, , removeCookie] = useCookies(['userid']);
     const [videos, setVideos] = useState<VideoContract[]>();
 
     let navigate = useNavigate();
 
     function LoadVideos(){
-        axios.get(`http://127.0.0.1:5050/get-videos`)
+        api.get("/get-videos")
         .then(response=>{
             setVideos(response.data);
         })
+        .catch(error => {
+            console.error("Error loading videos:", error);
+        });
     }
 
     useEffect(()=>{

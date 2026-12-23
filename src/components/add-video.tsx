@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../services/api";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -22,7 +22,7 @@ export function AddVideo(){
             category_id:0
         },
         onSubmit : (video) => {
-             axios.post(`http://127.0.0.1:5050/add-video`, video)
+             api.post("/add-video", video)
              .then(()=>{
                  console.log('video added');
              })
@@ -32,7 +32,7 @@ export function AddVideo(){
     })
 
     useEffect(()=>{
-        axios.get(`http://127.0.0.1:5050/get-categories`)
+        api.get("/get-categories")
         .then(response=> {
              response.data.unshift({category_id:-1, category_name:'Select Category'});
              setCategories(response.data);

@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../services/api";
 import { useFormik } from "formik";
 import { useCookies } from "react-cookie";
 import { Link, useNavigate } from "react-router-dom";
@@ -7,7 +7,7 @@ import { Link, useNavigate } from "react-router-dom";
 export function UserLogin(){
 
 
-    const [cookies, setCookie, removeCookie] = useCookies(['userid']);
+    const [, setCookie] = useCookies(['userid']);
 
     let navigate = useNavigate();
     
@@ -17,7 +17,7 @@ export function UserLogin(){
             password: ''
         },
         onSubmit :(user)=>{
-            axios.get(`http://127.0.0.1:5050/get-users`)
+            api.get("/get-users")
             .then(response => {
                  let result = response.data.find((item:any) => item.user_id===user.user_id);
                  console.log(result);

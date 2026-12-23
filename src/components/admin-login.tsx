@@ -1,6 +1,6 @@
-import axios from "axios"
-import { useFormik } from "formik"
-import { useNavigate } from "react-router-dom"
+import api from "../services/api";
+import { useFormik } from "formik";
+import { useNavigate } from "react-router-dom";
 
 export function AdminLogin(){
 
@@ -12,7 +12,7 @@ export function AdminLogin(){
             password: ''
         },
         onSubmit : (admin:any)=>{
-             axios.get(`http://127.0.0.1:5050/get-admin`)
+             api.get("/get-admin")
              .then(response=> {
                  let result = response.data.find((item:any)=> item.admin_id===admin.admin_id);
                  if(result){
